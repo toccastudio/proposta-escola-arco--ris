@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial · Escola Arco-Íris · Tocca</title>
+<meta name="description" content="Antes de construir, entender o que já existe. Proposta da Tocca para a Escola Arco-Íris.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#F4EFE6">
+
+<!-- Se o endereço final for outro, troque as 3 URLs abaixo -->
+<link rel="canonical" href="https://toccastudio.github.io/proposta-escola-arco-iris/">
+<meta property="og:url" content="https://toccastudio.github.io/proposta-escola-arco-iris/">
+<meta property="og:image" content="https://toccastudio.github.io/proposta-escola-arco-iris/og.png">
+<meta name="twitter:image" content="https://toccastudio.github.io/proposta-escola-arco-iris/og.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tocca">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Proposta Comercial · Escola Arco-Íris">
+<meta property="og:description" content="Antes de construir, entender o que já existe. Duas frentes, com escopo e prazo fechados.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proposta Comercial · Escola Arco-Íris">
+<meta name="twitter:description" content="Antes de construir, entender o que já existe. Duas frentes, com escopo e prazo fechados.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOCCA · mesmos tokens do style.css oficial
+   ============================================================ */
+:root{
+  --cru:#F4EFE6;
+  --tinta:#17140F;
+  --azul:#2B4BF2;
+  --laranja:#F04E23;
+  --amarelo:#FFB81F;
+  --verde:#0E9F5D;
+  --lilas:#9B6BFF;
+
+  --r-frame:28px;
+  --r-tile:20px;
+  --r-card:14px;
+
+  --rail-w:210px;
+  --gap:14px;
+
+  --cru-video:#F2EEE5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+body{
+  background:var(--cru);
+  color:var(--tinta);
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.0625rem;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:4px;}
+
+/* ---------- Splash ---------- */
+#splash{
+  position:fixed;inset:0;z-index:9999;background:var(--cru-video);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .5s cubic-bezier(.16,1,.3,1);
+}
+#splash.is-out{opacity:0;pointer-events:none;}
+#splash video{
+  width:min(88vw,760px);height:auto;display:block;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-composite:intersect;
+}
+.splash-skip{
+  position:absolute;bottom:28px;right:28px;background:transparent;color:var(--tinta);
+  box-shadow:inset 0 0 0 2px var(--tinta);border:none;border-radius:999px;padding:11px 22px;
+  font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer;opacity:.55;
+  transition:opacity .2s ease, transform .2s cubic-bezier(.16,1,.3,1);
+}
+.splash-skip:hover{opacity:1;transform:translateY(-2px);}
+
+/* ---------- Wordmark ---------- */
+.wordmark{
+  font-weight:800;font-size:2.1rem;letter-spacing:-0.04em;line-height:1;
+  text-decoration:none;display:inline-flex;align-items:baseline;gap:4px;
+}
+.wordmark__dot{
+  width:.42em;height:.42em;background:var(--laranja);display:inline-block;
+  transform:translateY(-0.02em);flex:none;
+}
+.wordmark--sm{font-size:1.6rem;}
+
+/* ---------- Topbar mobile ---------- */
+.topbar{
+  display:none;position:sticky;top:0;z-index:60;background:var(--cru);
+  padding:14px 16px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--tinta);
+}
+.menu-btn{
+  font-family:inherit;font-weight:600;font-size:.95rem;background:var(--tinta);
+  color:var(--cru);border:none;border-radius:999px;padding:10px 20px;cursor:pointer;
+}
+.overlay{
+  position:fixed;inset:0;z-index:50;background:var(--cru);
+  padding:84px 16px 16px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;
+}
+.overlay[hidden]{display:none;}
+.overlay__card{
+  border-radius:var(--r-card);border:2px solid var(--tinta);padding:14px 18px;
+  font-weight:700;font-size:1.05rem;text-decoration:none;
+  display:flex;align-items:center;gap:12px;
+}
+.overlay__card .num{opacity:.6;font-size:.85rem;}
+.overlay__card .arrow{margin-left:auto;}
+
+/* ---------- Trilho lateral ---------- */
+.rail{
+  position:fixed;top:0;left:0;bottom:0;width:var(--rail-w);
+  padding:24px 0 24px 24px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;
+}
+.rail__tag{
+  font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
+  line-height:1.4;margin:6px 0 14px;opacity:.65;
+}
+.rail__nav{display:flex;flex-direction:column;gap:6px;}
+.rail__card{
+  border-radius:var(--r-card);padding:10px 12px;text-decoration:none;
+  display:flex;align-items:baseline;gap:8px;
+  font-size:.8rem;font-weight:600;line-height:1.2;
+  background:#EAE3D3;
+  transition:transform .2s cubic-bezier(.16,1,.3,1), background .2s ease, color .2s ease;
+}
+.rail__card:hover{transform:translateX(4px);}
+.rail__card .num{font-weight:700;font-size:.75rem;opacity:.55;flex:none;}
+.rail__card.is-active{background:var(--tinta);color:var(--cru);}
+.rail__card.is-active .num{opacity:.7;}
+.rail__cta{
+  margin-top:auto;background:var(--lilas);color:var(--tinta);border-radius:var(--r-card);
+  padding:14px 12px;font-weight:700;font-size:.85rem;text-decoration:none;text-align:center;
+  transition:transform .2s cubic-bezier(.16,1,.3,1);
+}
+.rail__cta:hover{transform:translateY(-2px);}
+
+/* ---------- Estrutura ---------- */
+.main{
+  margin-left:calc(var(--rail-w) + 24px);
+  padding:24px 24px 0 24px;
+  display:flex;flex-direction:column;gap:var(--gap);
+}
+.frame{border-radius:var(--r-frame);}
+.wrap{max-width:78ch;}
+
+/* ---------- Capa ---------- */
+.capa{
+  background:var(--tinta);color:var(--cru);
+  padding:clamp(32px,5vw,72px);
+  min-height:calc(100dvh - 48px);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.eyebrow{
+  font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;
+  margin-bottom:20px;color:var(--amarelo);
+}
+/* Assinatura conjunta Tocca + cliente */
+.lockup{
+  display:inline-flex;align-items:center;gap:20px;
+  background:var(--cru);border-radius:var(--r-card);
+  padding:14px 22px;margin-bottom:40px;align-self:flex-start;
+  max-width:100%;flex-wrap:wrap;
+}
+.lockup__tocca{
+  color:var(--tinta);font-weight:800;font-size:1.5rem;letter-spacing:-0.04em;
+  line-height:1;display:inline-flex;align-items:baseline;gap:3px;
+}
+.lockup__div{width:1px;height:26px;background:rgba(23,20,15,.2);flex:none;}
+.lockup__cliente{height:34px;width:auto;display:block;}
+.lockup__fallback{color:var(--tinta);font-weight:700;font-size:1.05rem;}
+
+.capa__kicker{
+  font-weight:800;
+  font-size:clamp(1rem,2.2vw,1.5rem);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--amarelo);
+  margin-bottom:12px;
+}
+.capa__title{
+  font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.0;
+  letter-spacing:-0.04em;margin-bottom:14px;max-width:16ch;
+}
+.capa__sub{
+  font-size:clamp(1.05rem,1.6vw,1.4rem);opacity:.85;max-width:40ch;margin-bottom:40px;
+}
+.capa__meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1px;background:rgba(244,239,230,.2);
+  border:1px solid rgba(244,239,230,.2);border-radius:var(--r-tile);overflow:hidden;
+  max-width:760px;
+}
+.capa__meta div{background:var(--tinta);padding:16px 18px;}
+.capa__meta dt{
+  font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+  opacity:.55;margin-bottom:5px;
+}
+.capa__meta dd{font-size:.92rem;line-height:1.45;}
+
+/* ---------- Seções ---------- */
+/* ============================================================
+   COR POR SEÇÃO
+
+   Cada tema tem sua cor, mas o fundo é a cor MESCLADA com o creme,
+   não a cor cheia. Motivo medido: sobre a mescla o texto fica com
+   13 a 15 de contraste, contra 5 da cor saturada, e a leitura de
+   páginas longas deixa de cansar.
+
+   A identidade de cor volta pelo que é curto: a praça ao lado do
+   número, os destaques e as bordas dos cartões. A cor nunca vira
+   texto corrido, porque como texto ela falha no contraste (o amarelo
+   sobre a própria mescla dá 1,43).
+   ============================================================ */
+.sec{
+  padding:clamp(44px,6vw,90px) clamp(20px,4vw,56px);
+  scroll-margin-top:20px;
+  background:var(--sec-bg,transparent);
+  color:var(--sec-fg,var(--tinta));
+}
+.sec{
+  --sec-fg:var(--tinta);
+  --sec-card:rgba(255,255,255,.62);
+  --sec-line:rgba(23,20,15,.14);
+  --sec-code:rgba(23,20,15,.07);
+  --sec-track:rgba(23,20,15,.11);
+  --sec-painel:rgba(255,255,255,.45);
+  --sec-accent:var(--tinta);
+}
+
+.sec--cru{ --sec-bg:transparent; --sec-card:#EAE3D3; --sec-painel:transparent; }
+.sec--paper{ --sec-bg:#EFE8DA; --sec-card:#E3DACA; --sec-painel:transparent; }
+
+.sec--azul{
+  --sec-accent:var(--azul);
+  --sec-bg:#DADAE8;
+  --sec-bg:color-mix(in srgb, var(--azul) 13%, var(--cru));
+}
+.sec--laranja{
+  --sec-accent:var(--laranja);
+  --sec-bg:#F3DACD;
+  --sec-bg:color-mix(in srgb, var(--laranja) 13%, var(--cru));
+}
+.sec--verde{
+  --sec-accent:var(--verde);
+  --sec-bg:#D6E5D4;
+  --sec-bg:color-mix(in srgb, var(--verde) 13%, var(--cru));
+}
+.sec--lilas{
+  --sec-accent:var(--lilas);
+  --sec-bg:#E8DEE9;
+  --sec-bg:color-mix(in srgb, var(--lilas) 13%, var(--cru));
+}
+.sec--amarelo{
+  /* âmbar mais fundo: o amarelo puro sobre a própria mescla
+     desaparece (1,43 de contraste) */
+  --sec-accent:#D99000;
+  --sec-bg:#F5E8CC;
+  --sec-bg:color-mix(in srgb, var(--amarelo) 13%, var(--cru));
+}
+.sec--tinta{
+  --sec-accent:var(--tinta);
+  --sec-bg:#D7D3CA;
+  --sec-bg:color-mix(in srgb, var(--tinta) 13%, var(--cru));
+}
+
+/* placa por baixo das tabelas: superfície calma pro conteúdo denso */
+.sec--azul .tabela-wrap,.sec--tinta .tabela-wrap,.sec--laranja .tabela-wrap,
+.sec--verde .tabela-wrap,.sec--lilas .tabela-wrap,.sec--amarelo .tabela-wrap{
+  background:var(--sec-painel);border-radius:var(--r-tile);padding:4px 14px;
+}
+/* fio de cor no pé do cartão, identidade sem custo de leitura */
+.sec--azul .check,.sec--laranja .check,.sec--verde .check,
+.sec--lilas .check,.sec--amarelo .check,.sec--tinta .check,
+.sec--azul .publico,.sec--laranja .publico,.sec--verde .publico,
+.sec--lilas .publico,.sec--amarelo .publico,.sec--tinta .publico{
+  box-shadow:inset 0 -3px 0 var(--sec-accent);
+}
+
+.sec__num{
+  font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  opacity:.62;margin-bottom:10px;display:flex;align-items:center;gap:10px;
+}
+.sec__num::before{
+  content:"";width:13px;height:13px;background:var(--sec-accent);flex:none;
+  box-shadow:inset 0 0 0 1px rgba(23,20,15,.28);
+}
+.sec__title{
+  font-weight:800;font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.05;
+  letter-spacing:-0.03em;margin-bottom:24px;max-width:20ch;
+}
+.sec h3{
+  font-weight:700;font-size:clamp(1.15rem,2vw,1.5rem);letter-spacing:-0.02em;
+  line-height:1.2;margin:38px 0 14px;
+}
+.sec h4{
+  font-weight:700;font-size:1rem;margin:26px 0 10px;
+}
+.sec p{margin-bottom:16px;max-width:74ch;}
+.sec p:last-child{margin-bottom:0;}
+strong{font-weight:700;}
+em{font-style:italic;opacity:.85;}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.86em;background:var(--sec-code,rgba(23,20,15,.08));padding:2px 6px;border-radius:5px;
+}
+
+.nota{font-size:.87rem;opacity:.7;font-style:italic;max-width:74ch;}
+
+/* ---------- Destaques ---------- */
+.callout{
+  border-radius:var(--r-tile);padding:22px 26px;margin:26px 0;max-width:74ch;
+}
+.callout__label{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;
+  margin-bottom:8px;display:block;
+}
+.callout p{margin-bottom:12px;}
+.callout p:last-child{margin-bottom:0;}
+.callout--azul{background:var(--azul);color:var(--cru);}
+.callout--laranja{background:var(--laranja);color:var(--tinta);}
+.callout--amarelo{background:var(--amarelo);color:var(--tinta);}
+.callout--lilas{background:var(--lilas);color:var(--tinta);}
+.callout--verde{background:var(--verde);color:var(--tinta);}
+.callout--tinta{background:var(--tinta);color:var(--cru);}
+.callout--tinta .callout__label{color:var(--amarelo);}
+.callout--linha{
+  background:transparent;box-shadow:inset 0 0 0 2px currentColor;
+  padding:20px 24px;
+}
+.callout--linha .callout__label{
+  color:inherit;opacity:.62;display:flex;align-items:center;gap:9px;
+}
+.callout--linha .callout__label::before{
+  content:"";width:11px;height:11px;background:var(--sec-accent,var(--laranja));flex:none;
+  box-shadow:inset 0 0 0 1px rgba(23,20,15,.28);
+}
+
+/* ---------- Tabelas ---------- */
+.tabela-wrap{overflow-x:auto;margin:22px 0;-webkit-overflow-scrolling:touch;}
+table{
+  width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px;
+}
+th,td{
+  text-align:left;vertical-align:top;padding:13px 16px;
+  border-bottom:1px solid var(--sec-line,rgba(23,20,15,.14));
+}
+th{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+  opacity:.6;border-bottom-width:2px;
+}
+tbody tr:last-child td{border-bottom:none;}
+td:first-child{font-weight:600;}
+.tabela--num td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* ---------- Funil ---------- */
+.funil{margin:30px 0;max-width:640px;}
+.funil__linha{margin-bottom:18px;}
+.funil__topo{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:7px;
+}
+.funil__rotulo{font-size:.88rem;font-weight:600;}
+.funil__valor{font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;}
+.funil__barra{height:26px;border-radius:6px;background:var(--sec-track,rgba(23,20,15,.09));overflow:hidden;}
+.funil__preenche{height:100%;border-radius:6px;}
+.funil__nota{font-size:.8rem;opacity:.7;margin-top:6px;}
+
+/* ---------- Achados de segurança ---------- */
+.checks{display:flex;flex-direction:column;gap:8px;margin:22px 0;max-width:74ch;}
+.check{
+  display:flex;align-items:flex-start;gap:14px;
+  background:var(--sec-card,#EAE3D3);border-radius:var(--r-card);padding:14px 18px;
+}
+.check__mark{
+  width:22px;height:22px;border-radius:999px;background:var(--verde);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;
+  flex:none;margin-top:2px;
+}
+.check__mark--alerta{background:var(--laranja);}
+.check__txt{font-size:.92rem;}
+.check__txt b{display:block;margin-bottom:2px;}
+.check__txt span{opacity:.75;font-size:.86rem;}
+
+/* ---------- Lista de ajustes ---------- */
+.ajustes{display:flex;flex-direction:column;gap:12px;margin:26px 0;}
+.ajuste{
+  border-radius:var(--r-tile);background:var(--sec-card,#EAE3D3);padding:22px 24px;
+  display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:start;
+}
+.ajuste__n{
+  width:34px;height:34px;border-radius:999px;background:var(--tinta);color:var(--cru);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;
+  grid-row:span 3;
+}
+.ajuste__t{font-weight:700;font-size:1.08rem;margin-bottom:6px;}
+.ajuste__d{font-size:.9rem;opacity:.82;margin-bottom:8px;}
+.ajuste__p{font-size:.9rem;}
+/* o rótulo já se distingue pelo peso; laranja sobre cartão claro
+   daria 3,6 de contraste, abaixo do mínimo para texto pequeno */
+.ajuste__p b{color:inherit;opacity:.7;}
+/* o item crítico vira tinta sobre o amarelo da seção: leitura de alerta */
+.ajuste--critico{background:var(--tinta);color:var(--cru);}
+.ajuste--critico .ajuste__n{background:var(--amarelo);color:var(--tinta);}
+.ajuste--critico .ajuste__p b{color:var(--amarelo);}
+
+/* ---------- Antes e depois ---------- */
+.versus{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0;
+}
+.versus__col{border-radius:var(--r-tile);padding:20px 22px;font-size:.9rem;}
+.versus__col h4{margin:0 0 12px;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;opacity:.6;}
+.versus__col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.versus__col li{padding-left:16px;position:relative;line-height:1.45;}
+.versus__col li:before{
+  content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;
+}
+.versus--hoje{background:var(--sec-card,#EAE3D3);}
+.versus--hoje li:before{background:var(--laranja);}
+.versus--futuro{background:var(--tinta);color:var(--cru);}
+.versus--futuro li:before{background:var(--verde);}
+
+/* ---------- Públicos ---------- */
+.publicos{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:24px 0;
+}
+.publico{border-radius:var(--r-card);padding:18px 20px;background:var(--sec-card,#EAE3D3);}
+.publico b{display:block;font-size:.95rem;margin-bottom:4px;}
+.publico span{font-size:.86rem;opacity:.78;line-height:1.45;}
+
+/* ---------- Escopo numerado ---------- */
+.escopo{counter-reset:e;list-style:none;margin:24px 0;display:flex;flex-direction:column;gap:10px;}
+.escopo li{
+  counter-increment:e;position:relative;padding:16px 20px 16px 58px;
+  border-radius:var(--r-card);background:var(--sec-card,#EAE3D3);font-size:.94rem;
+}
+.escopo li:before{
+  content:counter(e);position:absolute;left:18px;top:16px;
+  width:26px;height:26px;border-radius:999px;background:var(--amarelo);color:var(--tinta);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;
+}
+.entregaveis{list-style:none;display:flex;flex-direction:column;gap:9px;margin:20px 0;}
+.entregaveis li{
+  padding-left:24px;position:relative;font-size:.94rem;line-height:1.5;
+}
+.entregaveis li:before{
+  content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;background:var(--sec-accent,var(--amarelo));
+}
+
+/* ---------- Fechamento ---------- */
+.fecho{
+  background:var(--verde);color:var(--tinta);
+  padding:clamp(44px,7vw,100px) clamp(20px,4vw,56px);text-align:center;
+}
+.fecho__title{
+  font-weight:800;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.05;
+  letter-spacing:-0.03em;margin:0 auto 20px;max-width:22ch;
+}
+.fecho__sub{font-size:clamp(1rem,1.5vw,1.2rem);max-width:56ch;margin:0 auto 36px;opacity:.92;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;padding:17px 34px;font-weight:700;font-size:1.02rem;
+  font-family:inherit;text-decoration:none;border:none;cursor:pointer;
+  transition:transform .2s cubic-bezier(.16,1,.3,1);
+}
+.btn:hover{transform:translateY(-2px);}
+.btn--tinta{background:var(--tinta);color:var(--cru);}
+.btn--ghost{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta);}
+.fecho__acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* ---------- Rodapé ---------- */
+.footer{padding-bottom:24px;}
+.footer__grid{
+  position:relative;border-radius:var(--r-frame);overflow:hidden;
+  padding:clamp(34px,5vw,70px) clamp(20px,4vw,50px) 0;
+  background-image:
+    linear-gradient(to right, rgba(23,20,15,.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23,20,15,.14) 1px, transparent 1px);
+  background-size:44px 44px;
+}
+.footer__grid .sq{position:absolute;width:44px;height:44px;left:calc(var(--gx)*44px);top:calc(var(--gy)*44px);}
+.sq--azul{background:var(--azul);}
+.sq--laranja{background:var(--laranja);}
+.sq--amarelo{background:var(--amarelo);}
+.sq--verde{background:var(--verde);}
+.sq--lilas{background:var(--lilas);}
+.footer__mark{
+  position:relative;font-weight:800;font-size:clamp(4rem,15vw,9rem);
+  letter-spacing:-0.05em;line-height:.8;display:flex;align-items:baseline;gap:.05em;
+  transform:translateY(.08em);
+}
+.footer__mark .wordmark__dot{width:.14em;height:.14em;}
+.footer__meta{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px;padding:18px 6px 0;font-size:.8rem;
+}
+.footer__links{display:flex;gap:16px;flex-wrap:wrap;}
+.footer__links a{font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+
+/* ---------- Reveal ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .reveal{opacity:0;transform:translateY(20px);
+    transition:opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);}
+  .reveal.in{opacity:1;transform:none;}
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1023px){
+  .rail{display:none;}
+  .topbar{display:flex;}
+  .main{margin-left:0;padding:12px 12px 0 12px;gap:10px;}
+  .sec{padding:38px 22px;}
+  .capa{padding:40px 24px;min-height:auto;}
+  .versus{grid-template-columns:1fr;}
+  .footer__grid{background-size:28px 28px;}
+  .footer__grid .sq{width:28px;height:28px;left:calc(var(--gx)*28px);top:calc(var(--gy)*28px);}
+  .footer__meta{flex-direction:column;align-items:flex-start;}
+  .splash-skip{bottom:20px;right:50%;transform:translateX(50%);}
+}
+@media (max-width:560px){
+  .ajuste{grid-template-columns:1fr;gap:12px;}
+  .ajuste__n{grid-row:auto;}
+}
+/* ---------- Botão de PDF ---------- */
+.btn-pdf{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;padding:12px 20px;font-family:inherit;
+  font-weight:700;font-size:.85rem;cursor:pointer;text-decoration:none;
+  background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta);
+  border:none;transition:transform .2s cubic-bezier(.16,1,.3,1);
+}
+.btn-pdf:hover{transform:translateY(-2px);}
+.rail .btn-pdf{width:100%;margin-top:8px;font-size:.8rem;padding:11px 12px;}
+.fecho .btn-pdf{color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta);padding:17px 34px;font-size:1.02rem;}
+.overlay .btn-pdf{padding:16px 18px;font-size:1rem;}
+
+/* ============================================================
+   IMPRESSÃO E PDF
+
+   O documento é feito de blocos coloridos, então forçamos o
+   navegador a imprimir os fundos. Sem isso sai tudo branco.
+
+   Duas coisas só existem na janela de impressão e não dá pra
+   controlar por CSS: o cabeçalho com data e o rodapé com o
+   caminho do arquivo. O aviso antes de imprimir lembra disso.
+   ============================================================ */
+@media print{
+  @page{
+    size:A4;
+    margin:13mm;
+  }
+
+  *,*::before,*::after{
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+
+  html,body{background:#fff;font-size:10pt;}
+
+  /* fora do papel */
+  #splash,.rail,.topbar,.overlay,.btn-pdf,.fecho__acoes,.footer__grid,
+  .splash-skip,#aviso-pdf,.sec--abertura{ display:none!important; }
+
+  /* flex ignora quebra de página: no papel vira bloco */
+  .main{display:block!important;margin:0!important;padding:0!important;gap:0!important;}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important;}
+
+  /* nunca uma linha solta no fim ou no começo de página */
+  p,li,td{orphans:3;widows:3;}
+
+  /* capa ocupa a primeira página */
+  .capa{
+    min-height:auto!important;padding:26mm 16mm!important;
+    break-after:page;border-radius:0!important;
+  }
+  .capa__title{font-size:32pt!important;}
+  .capa__kicker{font-size:11pt!important;}
+  .lockup{margin-bottom:20mm!important;}
+
+  /* sumário: só existe no papel, e ocupa a página que antes
+     ficava quase vazia com a leitura central sozinha */
+  .sumario{display:block!important;break-after:page;padding:0 0 6mm;}
+
+  .sec{
+    padding:0 0 8mm!important;border-radius:0!important;break-before:page;
+  }
+  .sec--abertura{break-before:auto;padding-top:0!important;}
+  .sec__title{font-size:19pt!important;margin-bottom:6mm!important;}
+  .sec h3{font-size:12.5pt!important;margin-top:7mm!important;}
+  .sec h4{margin-top:5mm!important;}
+
+  /* título nunca se separa do que vem depois */
+  h2,h3,h4,.sec__num{break-after:avoid;}
+  .sec__num{margin-bottom:4px!important;}
+
+  /* blocos que perdem o sentido se partirem no meio.
+     Foi o que gerou as páginas com duas linhas soltas. */
+  /* atômico é o ITEM, não a lista. Proteger o contêiner inteiro
+     empurrava grupos completos pra página seguinte e deixava o
+     título sozinho no pé da anterior. */
+  .callout,.ajuste,.check,.publico,.versus__col,.capa__meta,
+  .funil,.funil__linha,.escopo li,.entregaveis li,tr{ break-inside:avoid; }
+  .checks,.publicos,.versus,.entregaveis,.escopo,.ajustes{ break-inside:auto; }
+
+  /* nota de rodapé de seção nunca começa página sozinha */
+  .sec > p.nota:last-child,
+  .sec > p:last-child,
+  .sec > .callout:last-child{ break-before:avoid; }
+
+  table{break-inside:auto;}
+  thead{display:table-header-group;}
+  .tabela-wrap{overflow:visible!important;padding:0!important;}
+  table{min-width:0!important;font-size:8.6pt;}
+  th,td{padding:6px 8px;}
+
+  /* a lista de ajustes é longa: agrupa de dois em dois pra não
+     sobrar cartão órfão no pé da página */
+  .ajustes{display:block!important;}
+  .ajuste{margin-bottom:3mm;}
+
+  /* respiro de tela é generoso demais pro papel: apertar aqui faz
+     caber mais por página e evita a folha pela metade */
+  .checks{gap:5px!important;}
+  .check{padding:9px 14px!important;}
+  .check__txt{font-size:9.2pt;}
+  .ajuste{padding:14px 16px!important;margin-bottom:2.5mm!important;}
+  .ajuste__d,.ajuste__p{font-size:9pt;}
+  .escopo{gap:6px!important;}
+  .escopo li{padding:10px 16px 10px 48px!important;font-size:9.2pt;}
+  .escopo li:before{top:10px;}
+  .entregaveis{gap:6px!important;}
+  .entregaveis li{font-size:9.2pt;}
+  .callout{padding:16px 20px!important;margin:16px 0!important;}
+  .publico{padding:13px 16px!important;}
+  .sec p{margin-bottom:11px;}
+
+  .fecho{break-before:page;padding:24mm 16mm!important;border-radius:0!important;}
+  .footer{display:block!important;break-before:avoid;padding:0!important;}
+  .footer__meta{padding-top:6mm;font-size:7.5pt;}
+  .footer__links{display:none;}
+
+  a{text-decoration:none;color:inherit;}
+}
+
+/* ---------- Aviso antes de imprimir ----------
+   Dois ajustes ficam na janela do navegador e nenhum CSS alcança:
+   ativar os fundos coloridos e desligar o cabeçalho com o caminho
+   do arquivo. Este aviso lembra antes de abrir a janela. */
+.aviso{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(23,20,15,.55);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.aviso[hidden]{display:none;}
+.aviso__cx{
+  background:var(--cru);border-radius:var(--r-frame);
+  padding:34px 36px;max-width:460px;width:100%;
+}
+.aviso__t{font-weight:800;font-size:1.35rem;letter-spacing:-0.02em;margin-bottom:8px;}
+.aviso__d{font-size:.92rem;opacity:.75;margin-bottom:20px;line-height:1.5;}
+.aviso__lista{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:26px;}
+.aviso__lista li{
+  display:flex;gap:12px;align-items:flex-start;font-size:.92rem;
+  background:#EAE3D3;border-radius:var(--r-card);padding:13px 16px;
+}
+.aviso__lista b{display:block;}
+.aviso__lista span{opacity:.72;font-size:.84rem;}
+.aviso__n{
+  width:21px;height:21px;border-radius:999px;background:var(--tinta);color:var(--cru);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:800;flex:none;margin-top:1px;
+}
+.aviso__acoes{display:flex;gap:10px;}
+.aviso__acoes .btn{flex:1;padding:14px 20px;font-size:.92rem;}
+.aviso__acoes .btn--sec{
+  background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta);
+}
+
+/* o sumário não aparece na tela, só no PDF */
+.sumario{display:none;}
+.sumario__titulo{
+  font-weight:800;font-size:15pt;letter-spacing:-0.02em;margin-bottom:7mm;
+}
+.sumario__lista{list-style:none;margin-bottom:9mm;}
+.sumario__lista li{
+  display:flex;align-items:baseline;gap:12px;
+  padding:7px 0;border-bottom:1px solid rgba(23,20,15,.14);font-size:10.5pt;
+}
+.sumario__lista .n{font-weight:800;opacity:.45;min-width:26px;}
+.sumario__lista .q{width:11px;height:11px;flex:none;align-self:center;}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1023px){
+  .rail{display:none;}
+  .topbar{display:flex;}
+  .main{margin-left:0;padding:12px 12px 0 12px;gap:10px;}
+  .sec{padding:38px 22px;}
+  .capa{padding:40px 24px;min-height:auto;}
+  .versus{grid-template-columns:1fr;}
+  .footer__grid{background-size:28px 28px;}
+  .footer__grid .sq{width:28px;height:28px;left:calc(var(--gx)*28px);top:calc(var(--gy)*28px);}
+  .footer__meta{flex-direction:column;align-items:flex-start;}
+  .splash-skip{bottom:20px;right:50%;transform:translateX(50%);}
+}
+@media (max-width:560px){
+  .ajuste{grid-template-columns:1fr;gap:12px;}
+  .ajuste__n{grid-row:auto;}
+}
+/* ---------- Botão de PDF ---------- */
+.btn-pdf{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;padding:12px 20px;font-family:inherit;
+  font-weight:700;font-size:.85rem;cursor:pointer;text-decoration:none;
+  background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta);
+  border:none;transition:transform .2s cubic-bezier(.16,1,.3,1);
+}
+.btn-pdf:hover{transform:translateY(-2px);}
+.rail .btn-pdf{width:100%;margin-top:8px;font-size:.8rem;padding:11px 12px;}
+.fecho .btn-pdf{color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta);padding:17px 34px;font-size:1.02rem;}
+.overlay .btn-pdf{padding:16px 18px;font-size:1rem;}
+
+/* ============================================================
+   IMPRESSÃO E PDF
+   O documento é feito de blocos coloridos, então forçamos o
+   navegador a imprimir os fundos. Sem isso, sai tudo branco.
+   ============================================================ */
+@media print{
+  @page{ size:A4; margin:12mm; }
+
+  *,*::before,*::after{
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+
+  html,body{background:#fff;font-size:10.5pt;}
+
+  /* fora do papel */
+  #splash,.rail,.topbar,.overlay,.btn-pdf,.fecho__acoes,.footer__grid,
+  .splash-skip{ display:none!important; }
+
+  .main{margin:0!important;padding:0!important;gap:0!important;}
+
+  /* animação de entrada não faz sentido no papel */
+  .reveal{opacity:1!important;transform:none!important;transition:none!important;}
+
+  /* capa ocupa a primeira página inteira */
+  .capa{
+    min-height:auto!important;
+    padding:30mm 16mm!important;
+    break-after:page;
+    border-radius:0!important;
+  }
+  .capa__title{font-size:34pt!important;}
+  .capa__kicker{font-size:12pt!important;}
+  .lockup{margin-bottom:24mm!important;}
+
+  /* cada seção começa em página nova, o documento fica navegável */
+  .sec{
+    padding:10mm 0 12mm!important;
+    border-radius:0!important;
+    break-before:page;
+  }
+  .sec:first-of-type{break-before:auto;}
+  .sec__title{font-size:20pt!important;}
+  .sec h3{font-size:13pt!important;margin-top:8mm!important;}
+
+  /* nada de bloco partido no meio */
+  .callout,.ajuste,.check,.publico,.versus__col,.funil__linha,
+  .capa__meta,tr,.escopo li{ break-inside:avoid; }
+  table{ break-inside:auto; }
+  thead{ display:table-header-group; }
+  h2,h3,h4{ break-after:avoid; }
+
+  /* tabela larga não some no papel */
+  .tabela-wrap{overflow:visible!important;}
+  table{min-width:0!important;font-size:9pt;}
+  th,td{padding:7px 9px;}
+
+  .fecho{
+    break-before:page;padding:20mm 16mm!important;border-radius:0!important;
+  }
+  .footer{
+    display:block!important;break-before:avoid;padding:0!important;
+  }
+  .footer__meta{padding-top:8mm;font-size:8pt;}
+  .footer__links{display:none;}
+
+  a{text-decoration:none;color:inherit;}
+}
+
+/* ============================================================
+   ESPECÍFICO DA PROPOSTA ARCO-ÍRIS
+   ============================================================ */
+
+/* custos invisíveis: lista de fricções, cada uma um bloco */
+.custos{display:flex;flex-direction:column;gap:7px;margin:20px 0;max-width:76ch;}
+.custo{
+  background:var(--sec-card,#EAE3D3);border-radius:var(--r-card);
+  padding:13px 18px;font-size:.92rem;line-height:1.5;
+  box-shadow:inset 3px 0 0 var(--sec-accent);
+}
+
+/* as duas frentes lado a lado */
+.frentes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:26px 0;}
+.frente{background:var(--sec-card,#EAE3D3);border-radius:var(--r-tile);padding:24px 26px;}
+.frente__tag{
+  font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+  opacity:.65;display:block;margin-bottom:10px;
+}
+.frente__nome{font-weight:800;font-size:1.2rem;letter-spacing:-0.02em;margin-bottom:10px;line-height:1.15;}
+.frente__desc{font-size:.9rem;opacity:.85;line-height:1.55;}
+
+/* formato do workshop */
+.formato{display:flex;flex-direction:column;gap:8px;margin:20px 0;max-width:76ch;}
+.formato__item{
+  background:var(--sec-card,#EAE3D3);border-radius:var(--r-card);padding:14px 18px;
+}
+.formato__item b{display:block;font-size:.96rem;margin-bottom:3px;}
+.formato__item span{font-size:.88rem;opacity:.78;}
+
+/* tabelas com código na frente: D1, E1... */
+.tabela--cod td:first-child{width:38%;}
+.cod{
+  display:inline-block;background:var(--sec-accent);color:var(--cru);
+  font-size:.68rem;font-weight:800;letter-spacing:.04em;
+  padding:2px 7px;border-radius:5px;margin-right:8px;vertical-align:2px;
+}
+/* no amarelo e nos fundos claros o código precisa de texto escuro */
+.sec--amarelo .cod{color:var(--tinta);}
+.tabela--cod td:first-child b{display:inline;}
+.tabela--cod .sub{
+  display:block;font-weight:400;font-size:.84rem;opacity:.72;
+  margin-top:4px;line-height:1.45;
+}
+
+/* faixa de investimento, mesma do outro documento */
+.envelope{
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  background:var(--tinta);color:var(--cru);
+  border-radius:var(--r-tile);padding:20px 24px;margin:26px 0 0;
+}
+.envelope__rot{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;
+  opacity:.6;width:100%;
+}
+.envelope__val{font-weight:800;font-size:clamp(1.2rem,2.4vw,1.6rem);letter-spacing:-0.02em;white-space:nowrap;}
+.envelope__prazo{font-size:.88rem;opacity:.7;}
+
+/* entregas: reaproveitado do outro documento */
+.entregas{display:flex;flex-direction:column;gap:8px;margin:22px 0;max-width:76ch;}
+.entrega{
+  background:var(--sec-card,#EAE3D3);border-radius:var(--r-card);
+  padding:15px 18px;box-shadow:inset 3px 0 0 var(--sec-accent);
+}
+.entrega b{display:block;font-size:.96rem;margin-bottom:3px;}
+.entrega span{font-size:.88rem;opacity:.8;line-height:1.5;}
+
+
+/* ---------- Investimento e pagamento ---------- */
+.pagamento__intro{margin:0 0 16px;font-size:.9rem;opacity:.8;}
+.opcoes{display:flex;flex-direction:column;gap:14px;}
+.opcao__tag{
+  display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;opacity:.55;margin-bottom:8px;
+}
+.parcelas--tres{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}
+.parcelas--tres .parcela b{font-size:1.45rem;}
+.envelope--fechado{background:var(--tinta);}
+.envelope__obs{
+  width:100%;margin:10px 0 0;font-size:.82rem;opacity:.65;line-height:1.5;
+}
+
+.pagamento{
+  background:var(--sec-card,#EAE3D3);border-radius:var(--r-tile);
+  padding:22px 24px;margin:12px 0 0;
+  box-shadow:inset 3px 0 0 var(--sec-accent);
+}
+.pagamento__rot{
+  display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.14em;opacity:.6;margin-bottom:14px;
+}
+.parcelas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+.parcela{
+  background:rgba(255,255,255,.55);border-radius:var(--r-card);padding:16px 18px;
+}
+.parcela b{
+  display:block;font-weight:800;font-size:1.7rem;letter-spacing:-0.03em;
+  line-height:1;margin-bottom:6px;
+}
+.parcela span{font-size:.85rem;opacity:.78;line-height:1.45;}
+.pagamento__obs{
+  margin:14px 0 0;font-size:.85rem;opacity:.75;line-height:1.5;font-style:italic;
+}
+
+@media print{
+  .custo,.frente,.formato__item,.entrega,.envelope{break-inside:avoid;}
+  .pagamento,.parcela,.opcao{break-inside:avoid;}
+  /* a grade automática colapsa na largura do papel: fixar as colunas
+     mantém as parcelas lado a lado e economiza meia página */
+  .parcelas{grid-template-columns:1fr 1fr!important;}
+  .parcelas--tres{grid-template-columns:1fr 1fr 1fr!important;}
+  .opcoes{gap:9px;}
+  .pagamento{break-before:avoid;padding:14px 18px;margin-top:8px;}
+  .parcela{padding:11px 14px;}
+  .parcela b{font-size:1.3rem;}
+  .parcela span,.pagamento__obs,.envelope__obs{font-size:8.4pt;}
+  .custos,.frentes,.formato,.entregas{break-inside:auto;}
+  .envelope{break-before:avoid;padding:14px 18px;margin-top:18px;}
+  .frentes{grid-template-columns:1fr 1fr;gap:8px;}
+  .frente{padding:16px 18px;}
+  .frente__desc{font-size:8.6pt;}
+  .custo,.formato__item,.entrega{padding:10px 14px;}
+  .custo{font-size:8.8pt;}
+  .tabela--cod .sub{font-size:8pt;}
+}
+</style>
+</head>
+<body>
+
+<div class="aviso" id="aviso-pdf" hidden>
+  <div class="aviso__cx">
+    <p class="aviso__t">Antes de salvar</p>
+    <p class="aviso__d">Na janela que vai abrir, procure <strong>Mais configurações</strong> e confira dois itens. Sem eles o arquivo sai sem as cores e com o endereço do arquivo em toda página.</p>
+    <ul class="aviso__lista">
+      <li><span class="aviso__n">1</span><span><b>Ative "Gráficos de plano de fundo"</b><span>É o que mantém os blocos coloridos do documento</span></span></li>
+      <li><span class="aviso__n">2</span><span><b>Desative "Cabeçalhos e rodapés"</b><span>Remove a data e o caminho do arquivo das margens</span></span></li>
+    </ul>
+    <div class="aviso__acoes">
+      <button class="btn btn--sec" id="aviso-nao" type="button">Cancelar</button>
+      <button class="btn btn--tinta" id="aviso-sim" type="button">Abrir impressão</button>
+    </div>
+  </div>
+</div>
+
+<div id="splash">
+  <video id="splash-video" muted playsinline autoplay preload="auto" src="tocca-abertura.mp4"></video>
+  <button class="splash-skip" id="splash-skip" type="button">pular ↗</button>
+</div>
+
+<header class="topbar">
+  <a class="wordmark wordmark--sm" href="#topo">tocca<span class="wordmark__dot" aria-hidden="true"></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Seções</button>
+</header>
+
+<nav class="overlay" id="menu" aria-label="Seções" hidden>
+  <a class="overlay__card" href="#s1"><span class="num">01</span><span>O que ouvimos</span><span class="arrow">↗</span></a>
+  <a class="overlay__card" href="#s2"><span class="num">02</span><span>O que propomos</span><span class="arrow">↗</span></a>
+  <a class="overlay__card" href="#s3"><span class="num">03</span><span>Frente 1 · diagnóstico</span><span class="arrow">↗</span></a>
+  <a class="overlay__card" href="#s4"><span class="num">04</span><span>Frente 2 · workshop</span><span class="arrow">↗</span></a>
+  <a class="overlay__card" href="#s5"><span class="num">05</span><span>Como se encaixam</span><span class="arrow">↗</span></a>
+  <a class="overlay__card" href="#s6"><span class="num">06</span><span>Condições</span><span class="arrow">↗</span></a>
+  <a class="overlay__card" href="#s7"><span class="num">07</span><span>Próximos passos</span><span class="arrow">↗</span></a>
+  <button class="btn-pdf" data-pdf type="button" style="margin-top:8px;">Baixar em PDF</button>
+</nav>
+
+<aside class="rail" id="topo">
+  <a class="wordmark" href="#topo">tocca<span class="wordmark__dot" aria-hidden="true"></span></a>
+  <p class="rail__tag">proposta comercial<br>escola arco-íris</p>
+  <nav class="rail__nav" aria-label="Seções">
+    <a class="rail__card" href="#s1"><span class="num">01</span><span>O que ouvimos</span></a>
+    <a class="rail__card" href="#s2"><span class="num">02</span><span>O que propomos</span></a>
+    <a class="rail__card" href="#s3"><span class="num">03</span><span>Frente 1 · diagnóstico</span></a>
+    <a class="rail__card" href="#s4"><span class="num">04</span><span>Frente 2 · workshop</span></a>
+    <a class="rail__card" href="#s5"><span class="num">05</span><span>Como se encaixam</span></a>
+    <a class="rail__card" href="#s6"><span class="num">06</span><span>Condições</span></a>
+    <a class="rail__card" href="#s7"><span class="num">07</span><span>Próximos passos</span></a>
+  </nav>
+  <a class="rail__cta" href="#fecho">Falar com a Tocca ↗</a>
+  <button class="btn-pdf" data-pdf type="button">Baixar em PDF</button>
+</aside>
+
+<main class="main">
+  <!-- ============ CAPA ============ -->
+  <section class="capa frame">
+    <div class="lockup">
+      <span class="lockup__tocca">tocca<span class="wordmark__dot" aria-hidden="true"></span></span>
+      <span class="lockup__div" aria-hidden="true"></span>
+      <img class="lockup__cliente" src="arco-iris.svg" alt="Escola Arco-Íris"
+           onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lockup__fallback',textContent:'Escola Arco-Íris'}))">
+    </div>
+
+    <p class="capa__kicker">Proposta comercial</p>
+    <h1 class="capa__title">Antes de construir, entender o que já existe</h1>
+    <p class="capa__sub">Escola Arco-Íris × Tocca</p>
+    <dl class="capa__meta">
+      <div><dt>Preparado para</dt><dd>Direção e coordenação da Escola Arco-Íris</dd></div>
+      <div><dt>Preparado por</dt><dd>Tocca</dd></div>
+      <div><dt>Natureza</dt><dd>Duas frentes independentes, com escopo, prazo e preço fechados</dd></div>
+      <div><dt>Validade</dt><dd>30 dias</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============ SUMÁRIO (só no PDF) ============ -->
+  <section class="sumario">
+    <p class="sumario__titulo">O que você vai encontrar</p>
+    <ol class="sumario__lista">
+      <li><span class="q" style="background:var(--tinta)"></span><span class="n">01</span><span>O que ouvimos</span></li>
+      <li><span class="q" style="background:var(--azul)"></span><span class="n">02</span><span>O que propomos</span></li>
+      <li><span class="q" style="background:var(--laranja)"></span><span class="n">03</span><span>Frente 1 · diagnóstico e levantamento de requisitos</span></li>
+      <li><span class="q" style="background:var(--lilas)"></span><span class="n">04</span><span>Frente 2 · workshop de IA aplicada à sala de aula</span></li>
+      <li><span class="q" style="background:var(--tinta);opacity:.35"></span><span class="n">05</span><span>Como as duas frentes se encaixam</span></li>
+      <li><span class="q" style="background:var(--tinta);opacity:.35"></span><span class="n">06</span><span>Condições</span></li>
+      <li><span class="q" style="background:#D99000"></span><span class="n">07</span><span>Próximos passos</span></li>
+    </ol>
+
+    <div class="callout callout--azul">
+      <span class="callout__label">A ideia central</span>
+      <p>A decisão de hoje não é sobre construir um sistema. É sobre saber, com números, o que vale a pena construir.</p>
+    </div>
+  </section>
+
+  <!-- ============ ABERTURA (só na tela) ============ -->
+  <section class="sec sec--cru sec--abertura">
+    <div class="callout callout--azul reveal">
+      <span class="callout__label">A ideia central</span>
+      <p>A decisão de hoje não é sobre construir um sistema. É sobre saber, com números, o que vale a pena construir.</p>
+    </div>
+  </section>
+
+  <!-- ============ 01 ============ -->
+  <section class="sec sec--tinta frame" id="s1">
+    <p class="sec__num reveal">01</p>
+    <h2 class="sec__title reveal">O que ouvimos</h2>
+
+    <p class="wrap reveal">Antes de propor qualquer coisa, devolvemos o que entendemos da conversa, porque é isso que vamos confirmar em campo.</p>
+
+    <p class="wrap reveal">A escola tem um sistema de gestão completo, contratado há quase dez anos, que resolve bem o financeiro, o setor pessoal e a secretaria. As pessoas dessas áreas usam sem dificuldade. <strong>Esse não é o problema.</strong></p>
+
+    <p class="wrap reveal">O que ficou claro na conversa é outra coisa: uma parte relevante do que já está contratado e pago não entrou na rotina. O portal do aluno e da família, o boletim on-line, a comunicação pelo aplicativo, o registro digital das ocorrências. Tudo existe, e o trabalho continua sendo feito à mão.</p>
+
+    <h3 class="reveal">E o custo disso não aparece em nenhuma fatura</h3>
+    <div class="custos reveal">
+      <div class="custo">O professor registra na caderneta e alguém depois transcreve</div>
+      <div class="custo">A coordenação leva a pasta do aluno para casa e reescreve à mão o que já estava escrito</div>
+      <div class="custo">O registro de intervenções, de fono, psicóloga, professores e coordenação, fica em papel, sem filtro por profissional e sem separação do que é sigiloso</div>
+      <div class="custo">O relatório narrativo precisa ser montado do zero quando uma família pede</div>
+      <div class="custo">A mensagem de cobrança sai por um canal pago, quando o sistema já contratado faria isso sem custo adicional</div>
+      <div class="custo">A atividade percorre quatro etapas entre professor, coordenação e mecanografia sem que ninguém consiga dizer onde ela travou, a ponto de ter sido preciso montar um controle manual de assinaturas por dois meses só para descobrir isso</div>
+    </div>
+
+    <div class="callout callout--laranja reveal">
+      <span class="callout__label">Nas palavras da direção</span>
+      <p style="font-size:1.1rem;font-weight:700;">"A gente subutiliza algo que já está pronto."</p>
+      <p>Concordamos. E é exatamente por isso que não viemos propor mais tecnologia, inicialmente.</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 ============ -->
+  <section class="sec sec--azul frame" id="s2">
+    <p class="sec__num reveal">02</p>
+    <h2 class="sec__title reveal">O que propomos</h2>
+
+    <p class="wrap reveal">Antes de construir qualquer coisa, entender <strong>por que o que já existe não entrou na rotina</strong>. E medir, em horas e em reais, o que essa distância custa.</p>
+
+    <p class="wrap reveal">Duas frentes, que correm em paralelo e podem ser contratadas juntas ou separadas.</p>
+
+    <div class="frentes reveal">
+      <div class="frente">
+        <span class="frente__tag">Frente 1 · 4 semanas</span>
+        <p class="frente__nome">Diagnóstico e levantamento de requisitos</p>
+        <p class="frente__desc">Escopo, prazo e preço fechados. Ao final, a escola sabe o que vale a pena automatizar, o que vale a pena apenas ativar no sistema atual, o que precisa mudar de processo, e tem os requisitos prontos para construir, com quem quiser.</p>
+      </div>
+      <div class="frente">
+        <span class="frente__tag">Frente 2 · dois encontros</span>
+        <p class="frente__nome">Workshop de IA aplicada à sala de aula</p>
+        <p class="frente__desc">Formação prática para professores e coordenação, com as ferramentas rodando na tela e linguagem acessível.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 ============ -->
+  <section class="sec sec--laranja frame" id="s3">
+    <p class="sec__num reveal">03 · frente 1</p>
+    <h2 class="sec__title reveal">Diagnóstico e levantamento de requisitos</h2>
+
+    <h3 class="reveal">Como trabalhamos</h3>
+    <p class="wrap reveal"><strong>Sete dias dentro da escola</strong>, acompanhando quem faz o trabalho: secretaria, financeiro, coordenação, professores e mecanografia. Vivenciando na prática os processos.</p>
+    <p class="wrap reveal">Conversamos com quem usa o sistema e com quem não usa. A segunda conversa costuma ser a mais útil, e é a que raramente acontece.</p>
+    <p class="wrap reveal">Falamos também com o fornecedor do sistema atual. Não para substituí-lo, e sim para entender o que ele já resolve, o que pode ser ativado sem custo novo e o que seria possível construir junto com ele.</p>
+
+    <h3 class="reveal">Os oito módulos</h3>
+    <div class="tabela-wrap reveal">
+      <table class="tabela--cod">
+        <thead><tr><th>Módulo</th><th>O que fazemos</th></tr></thead>
+        <tbody>
+          <tr><td><span class="cod">D1</span> Imersão em campo</td><td>Sete dias acompanhando secretaria, financeiro, coordenação, professores e mecanografia. O processo como ele acontece, não como está no papel</td></tr>
+          <tr><td><span class="cod">D2</span> Auditoria de adoção</td><td>Módulo a módulo do sistema atual: o que está contratado, o que é usado, e a causa real de cada coisa que não entrou na rotina</td></tr>
+          <tr><td><span class="cod">D3</span> Avaliação técnica do sistema atual</td><td>Conversa com o fornecedor: o que já resolve, o que dá para ativar, se os dados podem ser integrados, e se há abertura para construir em conjunto</td></tr>
+          <tr><td><span class="cod">D4</span> Mapa dos processos-alvo</td><td>Prontuário do aluno, fluxo da atividade pedagógica, lançamento de notas e comunicação com as famílias, desenhados ponta a ponta</td></tr>
+          <tr><td><span class="cod">D5</span> Quantificação das perdas</td><td>Quanto custa hoje, em horas e em reais: retrabalho, transcrição, mensagens pagas e módulos ociosos</td></tr>
+          <tr><td><span class="cod">D6</span> Proteção do dado do aluno</td><td>O registro de atendimento de psicóloga e fonoaudióloga é dado sensível de menor de idade. Levantamos o que a lei exige antes de qualquer digitalização</td></tr>
+          <tr><td><span class="cod">D7</span> Definição do produto e requisitos</td><td>O que construir, com requisitos funcionais e desenho de integração com o sistema atual</td></tr>
+          <tr><td><span class="cod">D8</span> Plano executivo</td><td>Escopo, prazo firme e orçamento da etapa seguinte</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="reveal">O que a escola recebe</h3>
+    <div class="tabela-wrap reveal">
+      <table class="tabela--cod">
+        <thead><tr><th>Entregável</th><th>Como se sabe que recebeu</th></tr></thead>
+        <tbody>
+          <tr><td><span class="cod">E1</span> <b>Mapa dos processos validado</b><span class="sub">O fluxo real de cada área, com os pontos onde o trabalho se duplica</span></td><td>A direção e a coordenação reconhecem o mapa como fiel ao que acontece</td></tr>
+          <tr><td><span class="cod">E2</span> <b>Matriz de adoção do sistema atual</b><span class="sub">Módulo a módulo, com a causa nomeada de cada um que não é usado</span></td><td>Cada módulo ocioso tem uma causa identificada em campo, não uma suposição</td></tr>
+          <tr><td><span class="cod">E3</span> <b>Parecer técnico sobre o sistema atual</b><span class="sub">O que pode ser ativado sem custo novo, o que pode ser integrado, o que precisaria ser construído</span></td><td>Responde de forma objetiva se dá ou não para integrar</td></tr>
+          <tr><td><span class="cod">E4</span> <b>As perdas quantificadas</b><span class="sub">Horas e reais por processo, com a origem de cada número</span></td><td>Nenhuma perda apresentada sem fonte</td></tr>
+          <tr><td><span class="cod">E5</span> <b>Parecer de conformidade do prontuário</b><span class="sub">Base legal, guarda, prazo de retenção e quem pode acessar o quê</span></td><td>A escola sabe se pode digitalizar o registro dos atendimentos, e sob que condições</td></tr>
+          <tr><td><span class="cod">E6</span> <b>Requisitos do produto e arquitetura</b></td><td>Qualquer empresa de software consegue orçar a partir do documento, sem precisar nos consultar</td></tr>
+          <tr><td><span class="cod">E7</span> <b>Plano executivo da etapa seguinte</b><span class="sub">Escopo, prazo firme e orçamento</span></td><td>Base para a decisão do próximo passo, com números na mão</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="envelope envelope--fechado reveal">
+      <span class="envelope__rot">Investimento da Frente 1</span>
+      <span class="envelope__val">R$ 30.000</span>
+      <span class="envelope__prazo">4 semanas · escopo, prazo e preço fechados</span>
+      <p class="envelope__obs">Sem cobrança adicional por hora excedente. Tudo o que for produzido é da escola.</p>
+    </div>
+
+    <div class="pagamento reveal">
+      <span class="pagamento__rot">Condições de pagamento</span>
+      <p class="pagamento__intro">Duas formas possíveis, a escola escolhe a que melhor se encaixa no calendário financeiro.</p>
+
+      <div class="opcoes">
+        <div class="opcao">
+          <span class="opcao__tag">Opção A · duas parcelas</span>
+          <div class="parcelas">
+            <div class="parcela"><b>50%</b><span>Na assinatura</span></div>
+            <div class="parcela"><b>50%</b><span>Na entrega do pacote</span></div>
+          </div>
+        </div>
+
+        <div class="opcao">
+          <span class="opcao__tag">Opção B · três parcelas</span>
+          <div class="parcelas parcelas--tres">
+            <div class="parcela"><b>40%</b><span>Na assinatura</span></div>
+            <div class="parcela"><b>30%</b><span>Ao fim da segunda semana</span></div>
+            <div class="parcela"><b>30%</b><span>Na entrega do pacote</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="pagamento__obs">A primeira parcela reserva a agenda e inicia a imersão em campo. A última é paga contra a entrega, com os requisitos em mãos.</p>
+    </div>
+  </section>
+
+  <!-- ============ 04 ============ -->
+  <section class="sec sec--lilas frame" id="s4">
+    <p class="sec__num reveal">04 · frente 2</p>
+    <h2 class="sec__title reveal">Workshop de IA aplicada à sala de aula</h2>
+
+    <h3 class="reveal">O que é</h3>
+    <p class="wrap reveal">Formação prática, com as ferramentas rodando na tela de forma contextualizada, com linguagem acessível e metodológica.</p>
+
+    <h3 class="reveal">Formato</h3>
+    <div class="formato reveal">
+      <div class="formato__item"><b>Dois encontros de 4 horas</b><span>Na própria escola</span></div>
+      <div class="formato__item"><b>Turmas separadas por familiaridade com tecnologia</b><span>Quem tem mais facilidade avança, quem tem menos não fica para trás</span></div>
+      <div class="formato__item"><b>Encaixa no calendário existente</b><span>Pode entrar na formação que a escola já mantém</span></div>
+    </div>
+
+    <div class="callout callout--tinta reveal">
+      <span class="callout__label">Por que separar as turmas</span>
+      <p>Misturar os dois grupos é o erro mais comum, e o que mais gera desistência. Quem já tem facilidade se entedia, quem não tem se sente exposto, e os dois param de participar.</p>
+    </div>
+
+    <div class="envelope reveal">
+      <span class="envelope__rot">Investimento da Frente 2</span>
+      <span class="envelope__val">Sob consulta</span>
+      <span class="envelope__prazo">dois encontros de 4 horas</span>
+      <p class="envelope__obs">Contratável junto com a Frente 1 ou de forma independente.</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 ============ -->
+  <section class="sec sec--cru" id="s5">
+    <p class="sec__num reveal">05</p>
+    <h2 class="sec__title reveal">Como as duas frentes se encaixam</h2>
+
+    <p class="wrap reveal">As duas podem ser contratadas juntas ou separadas, e não dependem uma da outra.</p>
+
+    <p class="wrap reveal">Mas há um motivo para <strong>começar pelo workshop</strong>: ele coloca a equipe em contato com a tecnologia antes de qualquer mudança de processo. Quem participa entende o que está em jogo, e a conversa do diagnóstico deixa de ser sobre sistema para ser sobre trabalho.</p>
+
+    <div class="callout callout--tinta reveal">
+      <span class="callout__label">O ponto</span>
+      <p style="font-size:1.1rem;font-weight:700;">Tecnologia não falha por falta de recurso. Falha por falta de sentido para quem vai usar.</p>
+    </div>
+  </section>
+
+  <!-- ============ 06 ============ -->
+  <section class="sec sec--paper frame" id="s6">
+    <p class="sec__num reveal">06</p>
+    <h2 class="sec__title reveal">Condições</h2>
+
+    <div class="entregas reveal">
+      <div class="entrega"><b>Preço e prazo fechados</b><span>Para as duas frentes. Não há cobrança adicional por hora excedente.</span></div>
+      <div class="entrega"><b>Pagamento parcelado, à escolha da escola</b><span>Em duas vezes, 50% na assinatura e 50% na entrega, ou em três vezes, 40% na assinatura, 30% ao fim da segunda semana e 30% na entrega.</span></div>
+      <div class="entrega"><b>Tudo o que for produzido é da escola</b><span>Documentos, requisitos e material do workshop.</span></div>
+      <div class="entrega"><b>Sem mensalidade e sem dependência</b><span>Nada aqui cria vínculo obrigatório com a Tocca.</span></div>
+      <div class="entrega"><b>O prazo fica suspenso enquanto houver pendência do lado da escola</b><span>Agenda das pessoas, acesso ao sistema ou informação necessária.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 07 ============ -->
+  <section class="sec sec--amarelo frame" id="s7">
+    <p class="sec__num reveal">07</p>
+    <h2 class="sec__title reveal">Próximos passos</h2>
+
+    <ol class="escopo reveal">
+      <li><strong>Decisão sobre as frentes.</strong> Uma, outra, ou as duas.</li>
+      <li><strong>Agendamento.</strong> Dos dias em campo e do primeiro encontro do workshop.</li>
+      <li><strong>Apresentação ao fornecedor do sistema atual</strong>, para a conversa técnica.</li>
+    </ol>
+  </section>
+
+  <!-- ============ FECHAMENTO ============ -->
+  <section class="fecho frame" id="fecho">
+    <p class="eyebrow" style="color:var(--tinta);opacity:.6">Em uma frase</p>
+    <h2 class="fecho__title reveal">A decisão de hoje não é sobre construir um sistema.</h2>
+    <p class="fecho__sub reveal">São <strong>R$ 30 mil e quatro semanas</strong> para saber, com números, o que vale a pena construir. E, muitas vezes, descobrir que boa parte da resposta já está contratada e só não entrou na rotina.</p>
+    <div class="fecho__acoes reveal">
+      <a class="btn btn--tinta" href="https://wa.me/5573999971200?text=Ol%C3%A1%2C%20Tocca!%20Li%20a%20proposta%20da%20Escola%20Arco-%C3%8Dris%20e%20quero%20conversar." target="_blank" rel="noopener">Falar com a Tocca ↗</a>
+      <a class="btn btn--ghost" href="#topo">Reler a proposta</a>
+      <button class="btn-pdf" data-pdf type="button">Baixar em PDF</button>
+    </div>
+    <p style="margin-top:34px;font-weight:800;font-size:1.05rem;letter-spacing:-0.01em;">Equipe Tocca</p>
+  </section>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="footer__grid" aria-hidden="true">
+      <i class="sq sq--verde" style="--gx:5; --gy:0;"></i>
+      <i class="sq sq--azul" style="--gx:11; --gy:1;"></i>
+      <i class="sq sq--lilas" style="--gx:16; --gy:2;"></i>
+      <i class="sq sq--amarelo" style="--gx:2; --gy:3;"></i>
+      <p class="footer__mark">tocca<span class="wordmark__dot" aria-hidden="true"></span></p>
+    </div>
+    <div class="footer__meta">
+      <p>&copy; 2026 Tocca. Studio criativo de tecnologia, tocado por pessoas. Todos os direitos reservados.</p>
+      <nav class="footer__links" aria-label="redes">
+        <a href="https://www.instagram.com/tocca.studio" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/company/138463987" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/5573999971200" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+
+(function(){
+
+  /* ---------- Splash ---------- */
+  var splash = document.getElementById("splash");
+  var video = document.getElementById("splash-video");
+  var skip = document.getElementById("splash-skip");
+
+  /* Mede a cor real que o navegador pinta no vídeo, porque a gestão de
+     cor faz o hex do arquivo não bater com o que aparece na tela. */
+  function casarFundo(){
+    if(!video || video.readyState < 2) return false;
+    try{
+      var c = document.createElement("canvas");
+      c.width = 8; c.height = 8;
+      var ctx = c.getContext("2d");
+      if(!ctx) return false;
+      ctx.drawImage(video, 0, 0, 8, 8, 0, 0, 8, 8);
+      var d = ctx.getImageData(0,0,1,1).data;
+      if(d[3] === 0) return false;
+      splash.style.background = "rgb("+d[0]+","+d[1]+","+d[2]+")";
+      return true;
+    }catch(e){ return false; }
+  }
+
+  if(splash){
+    var casou = false;
+    var tentar = function(){ if(!casou) casou = casarFundo(); };
+    if(video){
+      video.addEventListener("loadeddata", tentar);
+      video.addEventListener("timeupdate", tentar);
+      tentar();
+    }
+    var saiu = false;
+    function sair(){
+      if(saiu) return;
+      saiu = true;
+      splash.classList.add("is-out");
+      setTimeout(function(){ if(splash.parentNode) splash.parentNode.removeChild(splash); }, 520);
+    }
+    if(video){
+      video.addEventListener("ended", sair);
+      video.addEventListener("error", sair);
+      var p = video.play();
+      if(p && typeof p.catch === "function") p.catch(sair);
+      setTimeout(sair, 7000);
+    } else { sair(); }
+    if(skip) skip.addEventListener("click", sair);
+  }
+
+  /* ---------- Menu mobile ---------- */
+  var menuBtn = document.querySelector(".menu-btn");
+  var overlay = document.getElementById("menu");
+  function abrirMenu(abrir){
+    overlay.hidden = !abrir;
+    menuBtn.setAttribute("aria-expanded", String(abrir));
+    menuBtn.textContent = abrir ? "Fechar" : "Seções";
+    document.body.style.overflow = abrir ? "hidden" : "";
+  }
+  if(menuBtn && overlay){
+    menuBtn.addEventListener("click", function(){ abrirMenu(overlay.hidden); });
+    overlay.addEventListener("click", function(e){ if(e.target.closest("a")) abrirMenu(false); });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && !overlay.hidden) abrirMenu(false);
+    });
+  }
+
+  /* ---------- Reveal ---------- */
+  if("IntersectionObserver" in window){
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); obs.unobserve(e.target); }
+      });
+    }, { threshold: .15 });
+    document.querySelectorAll(".reveal").forEach(function(el){ obs.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- Exportar em PDF ----------
+     Usa a impressão do próprio navegador, que já oferece "Salvar como
+     PDF". Vantagem sobre gerar o arquivo por biblioteca: o texto sai
+     selecionável e pesquisável, os links continuam clicáveis e não
+     carrega nenhum megabyte extra de dependência. */
+  var aviso = document.getElementById("aviso-pdf");
+
+  function prepararPagina(){
+    // se o splash ainda estiver na tela, sai antes de imprimir
+    var sp = document.getElementById("splash");
+    if(sp && sp.parentNode) sp.parentNode.removeChild(sp);
+
+    // o conteúdo escondido pela animação precisa aparecer no papel
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+
+    // fecha o menu, senão ele cobre a primeira página
+    if(overlay && !overlay.hidden) abrirMenu(false);
+  }
+
+  function exportarPdf(){
+    prepararPagina();
+    if(aviso){ aviso.hidden = false; } else { setTimeout(function(){ window.print(); }, 120); }
+  }
+
+  if(aviso){
+    document.getElementById("aviso-sim").addEventListener("click", function(){
+      aviso.hidden = true;
+      setTimeout(function(){ window.print(); }, 120);
+    });
+    document.getElementById("aviso-nao").addEventListener("click", function(){
+      aviso.hidden = true;
+    });
+    aviso.addEventListener("click", function(e){
+      if(e.target === aviso) aviso.hidden = true;
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && !aviso.hidden) aviso.hidden = true;
+    });
+  }
+  document.querySelectorAll("[data-pdf]").forEach(function(b){
+    b.addEventListener("click", exportarPdf);
+  });
+
+  /* Cmd/Ctrl + P passa pelo mesmo preparo */
+  window.addEventListener("beforeprint", prepararPagina);
+
+  /* ---------- Seção ativa no trilho ---------- */
+  var secoes = ["s1","s2","s3","s4","s5","s6","s7"].map(function(id){
+    return document.getElementById(id);
+  }).filter(Boolean);
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".rail__card"));
+
+  if("IntersectionObserver" in window && secoes.length){
+    var espia = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var i = secoes.indexOf(e.target);
+        cards.forEach(function(c, j){ c.classList.toggle("is-active", i === j); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    secoes.forEach(function(s){ espia.observe(s); });
+  }
+
+})();
+
+})();
+</script>
+</body>
+</html>
