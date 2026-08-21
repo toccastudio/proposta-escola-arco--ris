@@ -204,7 +204,9 @@ a{color:inherit;}
   font-size:clamp(1.05rem,1.6vw,1.4rem);opacity:.85;max-width:40ch;margin-bottom:40px;
 }
 .capa__meta{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  /* quatro itens em duas colunas: preenche exato e não sobra
+     célula vazia mostrando o fundo da grade */
+  display:grid;grid-template-columns:repeat(2,1fr);
   gap:1px;background:rgba(244,239,230,.2);
   border:1px solid rgba(244,239,230,.2);border-radius:var(--r-tile);overflow:hidden;
   max-width:760px;
@@ -523,6 +525,7 @@ td:first-child{font-weight:600;}
 
 /* ---------- Responsivo ---------- */
 @media (max-width:1023px){
+  .capa__meta{grid-template-columns:1fr;}
   .rail{display:none;}
   .topbar{display:flex;}
   .main{margin-left:0;padding:12px 12px 0 12px;gap:10px;}
@@ -874,6 +877,25 @@ td:first-child{font-weight:600;}
 
 
 /* ---------- Investimento e pagamento ---------- */
+.resumo{
+  background:var(--sec-card,#EAE3D3);border-radius:var(--r-tile);
+  padding:8px 22px;margin:0 0 26px;
+}
+.resumo__linha{
+  display:grid;grid-template-columns:1fr auto auto;gap:8px 18px;align-items:baseline;
+  padding:15px 0;border-bottom:1px solid rgba(23,20,15,.14);
+}
+.resumo__linha:last-child{border-bottom:none;}
+.resumo__nome{font-weight:600;font-size:.95rem;}
+.resumo__prazo{font-size:.82rem;opacity:.6;white-space:nowrap;}
+.resumo__val{font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;white-space:nowrap;}
+.resumo__linha--total{border-top:2px solid var(--tinta);margin-top:2px;}
+.resumo__linha--total .resumo__nome{font-weight:800;}
+.resumo__linha--total .resumo__val{font-size:1.4rem;}
+@media (max-width:560px){
+  .resumo__linha{grid-template-columns:1fr auto;}
+  .resumo__prazo{grid-column:1;order:3;}
+}
 .pagamento__intro{margin:0 0 16px;font-size:.9rem;opacity:.8;}
 .opcoes{display:flex;flex-direction:column;gap:14px;}
 .opcao__tag{
@@ -911,7 +933,7 @@ td:first-child{font-weight:600;}
 
 @media print{
   .custo,.frente,.formato__item,.entrega,.envelope{break-inside:avoid;}
-  .pagamento,.parcela,.opcao{break-inside:avoid;}
+  .pagamento,.parcela,.opcao,.resumo,.resumo__linha{break-inside:avoid;}
   /* a grade automática colapsa na largura do papel: fixar as colunas
      mantém as parcelas lado a lado e economiza meia página */
   .parcelas{grid-template-columns:1fr 1fr!important;}
@@ -1137,28 +1159,13 @@ td:first-child{font-weight:600;}
 
     <div class="pagamento reveal">
       <span class="pagamento__rot">Condições de pagamento</span>
-      <p class="pagamento__intro">Duas formas possíveis, a escola escolhe a que melhor se encaixa no calendário financeiro.</p>
+      <p class="pagamento__intro">Em três parcelas, acompanhando o andamento do trabalho.</p>
 
-      <div class="opcoes">
-        <div class="opcao">
-          <span class="opcao__tag">Opção A · duas parcelas</span>
-          <div class="parcelas">
-            <div class="parcela"><b>50%</b><span>Na assinatura</span></div>
-            <div class="parcela"><b>50%</b><span>Na entrega do pacote</span></div>
-          </div>
-        </div>
-
-        <div class="opcao">
-          <span class="opcao__tag">Opção B · três parcelas</span>
-          <div class="parcelas parcelas--tres">
-            <div class="parcela"><b>40%</b><span>Na assinatura</span></div>
-            <div class="parcela"><b>30%</b><span>Ao fim da segunda semana</span></div>
-            <div class="parcela"><b>30%</b><span>Na entrega do pacote</span></div>
-          </div>
-        </div>
+      <div class="parcelas parcelas--tres">
+        <div class="parcela"><b>40%</b><span>Na assinatura, reservando a agenda e iniciando a imersão em campo</span></div>
+        <div class="parcela"><b>30%</b><span>Ao fim da segunda semana, com o mapeamento em curso</span></div>
+        <div class="parcela"><b>30%</b><span>Na entrega do pacote, com os requisitos em mãos</span></div>
       </div>
-
-      <p class="pagamento__obs">A primeira parcela reserva a agenda e inicia a imersão em campo. A última é paga contra a entrega, com os requisitos em mãos.</p>
     </div>
   </section>
 
@@ -1182,11 +1189,11 @@ td:first-child{font-weight:600;}
       <p>Misturar os dois grupos é o erro mais comum, e o que mais gera desistência. Quem já tem facilidade se entedia, quem não tem se sente exposto, e os dois param de participar.</p>
     </div>
 
-    <div class="envelope reveal">
+    <div class="envelope envelope--fechado reveal">
       <span class="envelope__rot">Investimento da Frente 2</span>
-      <span class="envelope__val">Sob consulta</span>
-      <span class="envelope__prazo">dois encontros de 4 horas</span>
-      <p class="envelope__obs">Contratável junto com a Frente 1 ou de forma independente.</p>
+      <span class="envelope__val">R$ 5.000</span>
+      <span class="envelope__prazo">dois encontros de 4 horas, na própria escola</span>
+      <p class="envelope__obs">Contratável junto com a Frente 1 ou de forma independente. Inclui o material de apoio, que fica com a escola.</p>
     </div>
   </section>
 
@@ -1210,9 +1217,27 @@ td:first-child{font-weight:600;}
     <p class="sec__num reveal">06</p>
     <h2 class="sec__title reveal">Condições</h2>
 
+    <div class="resumo reveal">
+      <div class="resumo__linha">
+        <span class="resumo__nome">Frente 1 · Diagnóstico e levantamento de requisitos</span>
+        <span class="resumo__prazo">4 semanas</span>
+        <span class="resumo__val">R$ 30.000</span>
+      </div>
+      <div class="resumo__linha">
+        <span class="resumo__nome">Frente 2 · Workshop de IA aplicada à sala de aula</span>
+        <span class="resumo__prazo">dois encontros</span>
+        <span class="resumo__val">R$ 5.000</span>
+      </div>
+      <div class="resumo__linha resumo__linha--total">
+        <span class="resumo__nome">As duas frentes juntas</span>
+        <span class="resumo__prazo"></span>
+        <span class="resumo__val">R$ 35.000</span>
+      </div>
+    </div>
+
     <div class="entregas reveal">
       <div class="entrega"><b>Preço e prazo fechados</b><span>Para as duas frentes. Não há cobrança adicional por hora excedente.</span></div>
-      <div class="entrega"><b>Pagamento parcelado, à escolha da escola</b><span>Em duas vezes, 50% na assinatura e 50% na entrega, ou em três vezes, 40% na assinatura, 30% ao fim da segunda semana e 30% na entrega.</span></div>
+      <div class="entrega"><b>Pagamento em três parcelas</b><span>40% na assinatura, 30% ao fim da segunda semana e 30% na entrega. O mesmo vale se as duas frentes forem contratadas juntas.</span></div>
       <div class="entrega"><b>Tudo o que for produzido é da escola</b><span>Documentos, requisitos e material do workshop.</span></div>
       <div class="entrega"><b>Sem mensalidade e sem dependência</b><span>Nada aqui cria vínculo obrigatório com a Tocca.</span></div>
       <div class="entrega"><b>O prazo fica suspenso enquanto houver pendência do lado da escola</b><span>Agenda das pessoas, acesso ao sistema ou informação necessária.</span></div>
